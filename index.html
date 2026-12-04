@@ -13,11 +13,11 @@
   <meta property="og:title" content="Ayshath Saifana &amp; Rameez Agzar — Wedding Invitation" />
   <meta property="og:description"
     content="Join us for the Nikah &amp; Reception of Ayshath Saifana and Rameez Agzar — Nikah: Saturday, January 9, 2027, Jasmin Manzil, Bekal Haddad Nagar. Reception: Sunday, January 10, 2027, Povval, Muliyar, Kasaragod." />
-  <meta property="og:image" content="https://saifana-rameez.vercel.app/og%20image.jpg" />
-  <meta property="og:image:secure_url" content="https://saifana-rameez.vercel.app/og%20image.jpg" />
+  <meta property="og:image" content="https://saifana-rameez.vercel.app/og.jpg" />
+  <meta property="og:image:secure_url" content="https://saifana-rameez.vercel.app/og.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1774" />
-  <meta property="og:image:height" content="887" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Ayshath Saifana &amp; Rameez Agzar — Wedding Invitation" />
 
   <!-- Standard meta description -->
@@ -30,7 +30,7 @@
   <meta name="twitter:title" content="Ayshath Saifana &amp; Rameez Agzar — Wedding Invitation" />
   <meta name="twitter:description"
     content="Join us for the Nikah &amp; Reception of Ayshath Saifana and Rameez Agzar — Nikah: Saturday, January 9, 2027, Jasmin Manzil, Bekal Haddad Nagar. Reception: Sunday, January 10, 2027, Povval, Muliyar, Kasaragod." />
-  <meta name="twitter:image" content="https://saifana-rameez.vercel.app/og%20image.jpg" />
+  <meta name="twitter:image" content="https://saifana-rameez.vercel.app/og.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1381,7 +1381,7 @@
         <form class="wishes-form" id="wishes-form" onsubmit="sendWish(event)">
           <input type="text" id="wish-name" placeholder="Your Name" maxlength="80" required />
           <textarea id="wish-msg" placeholder="Write your wishes..." maxlength="500" required></textarea>
-          <button type="submit" class="wishes-send-btn">Send Wishes</button>
+          <button type="submit" class="wishes-send-btn">Send Wishes via WhatsApp</button>
         </form>
         <p class="wishes-confirm" id="wishes-confirm">Jazakallah Khair! Your wishes have been sent. 🤍</p>
       </div>
@@ -1442,15 +1442,17 @@
       tick(); setInterval(tick, 1000);
 
       /* — Wishes form — opens WhatsApp with a pre-filled message — */
-      // Set the family's WhatsApp number (country code + number, digits only, e.g. '919XXXXXXXXX').
-      // If left empty, WhatsApp opens its contact picker so the guest can choose who to send it to.
-      const WISH_WHATSAPP_NUMBER = '';
+      const WISH_WHATSAPP_NUMBER = '919656515952';
       function sendWish(e) {
         e.preventDefault();
         const name = document.getElementById('wish-name').value.trim();
         const msg = document.getElementById('wish-msg').value.trim();
         const text = encodeURIComponent('*Wish from ' + name + '*\n\n' + msg);
-        window.open('https://wa.me/' + WISH_WHATSAPP_NUMBER + '?text=' + text, '_blank');
+        const url = 'https://wa.me/' + WISH_WHATSAPP_NUMBER + '?text=' + text;
+        const win = window.open(url, '_blank', 'noopener');
+        if (!win) {
+          window.location.href = url;
+        }
         document.getElementById('wishes-form').style.display = 'none';
         document.getElementById('wishes-confirm').style.display = 'block';
       }
